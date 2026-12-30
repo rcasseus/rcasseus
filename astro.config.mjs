@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // GitHub's Pages action fills in SITE and BASE_PATH during a deploy, so the
 // same code works at <user>.github.io/<repo> and at www.rcasseus.com.
 export default defineConfig({
-  site: process.env.SITE || 'https://www.rcasseus.com',
+  site: (process.env.SITE || 'https://www.rcasseus.com').replace('http://', 'https://'),
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'never',
   build: { format: 'file' }, // keeps /about and /work/... exactly as on the old site

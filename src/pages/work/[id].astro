@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Facts from '../../components/Facts.astro';
+import { image } from '../../data/images';
+import { site, url } from '../../data/site';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, next: work[(i + 1) % work.length] },
+  }));
+}
+const { entry, next } = Astro.props;
+const { title, intro, facts, summary, seo, card } = entry.data;
+const { Content } = await render(entry);
+const introHtml = intro.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const og = await getImage({ src: image(card.image), format: 'jpg', width: 1200 });
+---
+<Base title={seo.title} description={seo.description} ogImage={og.src}>
+  <article>
+    <div class="hero">
+      <div class="bar"></div>
+      <h1>{title}</h1>
+      <div class="two">
+        <Facts items={facts} />
+        <p class="lede" set:html={introHtml} />
+      </div>
+    </div>
+
+    <dl class="summary">
+      <div><dt>My role</dt><dd>{summary.role}</dd></div>
+      <div><dt>The problem</dt><dd>{summary.problem}</dd></div>
+      <div><dt>The outcome</dt><dd>{summary.outcome}</dd></div>
+    </dl>
+
+    <Content />
+  </article>
+
+  <aside class="section" aria-label="Next steps">
+    <div class="two">
+      <p class="next-label">Next case study</p>
+      <a class="next-link" href={url(`/work/${next.id}`)}>{next.data.title} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="two close-row">
+      <div></div>
+      <p class="body">
+        {site.portfolio
+          ? <>Want the full deck or to talk through it? <a class="text-link" href={url(site.portfolio)}>Download the PDF</a>{' · '}</>
+          : <>Want to talk through it?{' '}</>}
+        <a class="text-link" href="#contact">Email me</a> · <a class="text-link" href={site.booking}>Book 20 minutes</a>
+      </p>
+    </div>
+  </aside>
+</Base>

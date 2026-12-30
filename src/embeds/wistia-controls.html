@@ -1,0 +1,84 @@
+<style>
+.wl-stage{position:relative;border-radius:4px;padding:72px 40px 56px;background:linear-gradient(120deg,#C9E4EE 0%,#B7CDE8 55%,#A9B7DF 100%);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.wl-hint{position:absolute;top:20px;left:40px;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:#1E1E1E;color:#fff;font-size:14px;font-weight:500;opacity:0;transform:translateY(-6px);transition:opacity .4s ease,transform .4s ease}
+.wl-hint.on{opacity:1;transform:none}
+.wl-hint i{width:8px;height:8px;border-radius:50%;background:#3FB27F;font-style:normal}
+.wl-scroll{overflow-x:auto;padding-top:48px;margin-top:-48px}
+.wl-bar{min-width:880px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#1E1E1E;border-radius:6px;padding:10px 16px;box-shadow:0 20px 48px rgba(30,30,30,.22)}
+.wl-grp{display:flex;align-items:flex-start;gap:6px}
+.wl-sep{width:1px;height:36px;background:#4A4A4A;margin:4px 8px 0}
+.wl-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:56px;background:none;border:0;padding:0;color:#fff;font:inherit;cursor:pointer}
+.wl-tile{position:relative;width:44px;height:36px;border-radius:6px;display:grid;place-items:center;color:#fff;transition:background-color .2s ease,transform .15s ease}
+.wl-item:hover .wl-tile,.wl-item.tip .wl-tile{background:#4A4A4A}
+.wl-item:active .wl-tile{transform:scale(.94)}
+.wl-item:focus-visible{outline:none}
+.wl-item:focus-visible .wl-tile{outline:2px solid #fff;outline-offset:2px}
+.wl-lbl{color:#fff;font-size:12px;line-height:16px;white-space:nowrap}
+.wl-dot{position:absolute;top:3px;right:5px;width:7px;height:7px;border-radius:50%;background:#3FB27F}
+.wl-item[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,4px);white-space:nowrap;background:#3A3A3A;color:#fff;font-size:12px;line-height:16px;padding:6px 10px;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.24);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.wl-item:hover::after,.wl-item.tip::after{opacity:1;transform:translate(-50%,0)}
+.wl-go .wl-tile{width:52px;height:40px;background:#2F855A}
+.wl-go:hover .wl-tile,.wl-go.tip .wl-tile{background:#276749}
+.wl-go .i-going,.wl-go .i-end{display:none}
+.wl-go.going .wl-tile{background:transparent}
+.wl-go.going .i-live{display:none}.wl-go.going .i-going{display:block;animation:wl-spin .9s linear infinite}
+.wl-go.live .wl-tile{background:#C0392B}
+.wl-go.live:hover .wl-tile,.wl-go.live.tip .wl-tile{background:#A93226}
+.wl-go.live .i-live{display:none}.wl-go.live .i-end{display:block}
+.wl-go .l-going,.wl-go .l-end{display:none}
+.wl-go.going .l-live{display:none}.wl-go.going .l-going{display:inline}
+.wl-go.live .l-live{display:none}.wl-go.live .l-end{display:inline}
+.wl-tog .i-off{display:none}
+.wl-tog.off .i-on{display:none}.wl-tog.off .i-off{display:block}
+.wl-tog.off .wl-tile{background:#B42318}
+.wl-tog.off:hover .wl-tile,.wl-tog.off.tip .wl-tile{background:#912018}
+.wl-tog.off .wl-dot{display:none}
+.wl-tog .l-off{display:none}.wl-tog.off .l-on{display:none}.wl-tog.off .l-off{display:inline}
+.wl-lay{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wl-lay-row{display:flex;gap:4px}
+.wl-lay-row .wl-item{min-width:44px}
+.wl-lay-row .wl-item.sel .wl-tile{background:#5A5A5A;box-shadow:inset 0 0 0 1px #8A8A8A}
+.wl-max .i-min{display:none}
+.wl-max.min .i-max{display:none}.wl-max.min .i-min{display:block}
+.wl-max .l-min{display:none}.wl-max.min .l-max{display:none}.wl-max.min .l-min{display:inline}
+@keyframes wl-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.wl-go.going .i-going{animation:none}.wl-tile,.wl-item::after,.wl-hint{transition:none}}
+@media (max-width: 860px){.wl-stage{padding:64px 16px 40px}.wl-hint{left:16px}}
+</style><div class="wl-stage" data-wl><div class="wl-hint" aria-live="polite"><i></i>Try it yourself</div><div class="wl-scroll"><div class="wl-bar" role="toolbar" aria-label="Webinar host controls"><div class="wl-grp"><button type="button" class="wl-item wl-go" data-k="go" data-tip="Go live now" aria-label="Go live"><span class="wl-tile"><svg class="i-live" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" /> <path d="M19.075 4.933a10 10 0 0 1 0 14.134" /> <path d="M4.925 19.067a10 10 0 0 1 0-14.134" /> <path d="M7.753 16.239a6 6 0 0 1 0-8.478" /> <circle cx="12" cy="12" r="2" /></svg><svg class="i-going" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg><svg class="i-end" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></svg></span><span class="wl-lbl"><span class="l-live">Go Live</span><span class="l-going">Going Live…</span><span class="l-end">End Event</span></span></button></div><div class="wl-grp"><button type="button" class="wl-item wl-tog" data-k="cam" data-tip="Stop camera" aria-label="Camera"><span class="wl-tile"><svg class="i-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></svg><svg class="i-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.66 6H14a2 2 0 0 1 2 2v2.5l5.248-3.062A.5.5 0 0 1 22 7.87v8.196" /> <path d="M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2" /> <path d="m2 2 20 20" /></svg><i class="wl-dot"></i></span><span class="wl-lbl">Camera</span></button><button type="button" class="wl-item wl-tog" data-k="mic" data-tip="Mute" aria-label="Microphone"><span class="wl-tile"><svg class="i-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg><svg class="i-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3" /> <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33" /> <path d="M16.95 16.95A7 7 0 0 1 5 12v-2" /> <path d="M18.89 13.23A7 7 0 0 0 19 12v-2" /> <path d="m2 2 20 20" /> <path d="M9 9v3a3 3 0 0 0 5.12 2.12" /></svg><i class="wl-dot"></i></span><span class="wl-lbl"><span class="l-on">Mute</span><span class="l-off">Unmute</span></span></button><button type="button" class="wl-item " data-k="share" data-tip="Share your screen" aria-label="Share"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3" /> <path d="M8 21h8" /> <path d="M12 17v4" /> <path d="m17 8 5-5" /> <path d="M17 3h5v5" /></svg></span><span class="wl-lbl">Share</span></button><span class="wl-sep"></span><div class="wl-lay"><div class="wl-lay-row"><button type="button" class="wl-item " data-k="l0" data-tip="Speaker only" aria-label="Layout: Speaker only"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" /></svg></span></button><button type="button" class="wl-item " data-k="l1" data-tip="Speaker and sidebar" aria-label="Layout: Speaker and sidebar"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M15 3v18" /></svg></span></button><button type="button" class="wl-item " data-k="l2" data-tip="Grid" aria-label="Layout: Grid"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></svg></span></button><button type="button" class="wl-item " data-k="l3" data-tip="Side by side" aria-label="Layout: Side by side"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M12 3v18" /></svg></span></button></div><span class="wl-lbl">Layouts</span></div><span class="wl-sep"></span><button type="button" class="wl-item wl-max" data-k="max" data-tip="Maximize the stage" aria-label="Maximize the stage"><span class="wl-tile"><svg class="i-max" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg><svg class="i-min" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7" /> <path d="M20 10h-6V4" /> <path d="m3 21 7-7" /> <path d="M4 14h6v6" /></svg></span><span class="wl-lbl"><span class="l-max">Maximize</span><span class="l-min">Minimize</span></span></button></div><div class="wl-grp"><button type="button" class="wl-item " data-k="inv" data-tip="Copy invite link" aria-label="Invite"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></svg></span><span class="wl-lbl">Invite</span></button><button type="button" class="wl-item " data-k="chat" data-tip="Open chat" aria-label="Chat"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></span><span class="wl-lbl">Chat</span></button><button type="button" class="wl-item " data-k="sup" data-tip="Get help" aria-label="Support"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></svg></span><span class="wl-lbl">Support</span></button><button type="button" class="wl-item " data-k="set" data-tip="Event settings" aria-label="Settings"><span class="wl-tile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></svg></span><span class="wl-lbl">Settings</span></button></div></div></div></div><script>
+(function(){
+var root=document.querySelector('[data-wl]'); if(!root||root.__wl) return; root.__wl=1;
+var S={phase:'idle',cam:true,mic:true,lay:0,max:false,tip:null,hint:false};
+var el={}; root.querySelectorAll('[data-k]').forEach(function(b){el[b.getAttribute('data-k')]=b;});
+var hint=root.querySelector('.wl-hint'); var timers=[]; var demo=false;
+function tipText(){return {go:S.phase==='idle'?'Go live now':S.phase==='going'?'Connecting…':'End the event for everyone',
+ cam:S.cam?'Stop camera':'Start camera',mic:S.mic?'Mute':'Unmute',max:S.max?'Minimize the stage':'Maximize the stage'};}
+function render(){
+ var g=el.go; g.classList.toggle('going',S.phase==='going'); g.classList.toggle('live',S.phase==='live');
+ g.setAttribute('aria-label',S.phase==='idle'?'Go live':S.phase==='going'?'Going live':'End event');
+ el.cam.classList.toggle('off',!S.cam); el.cam.setAttribute('aria-pressed',String(!S.cam));
+ el.mic.classList.toggle('off',!S.mic); el.mic.setAttribute('aria-pressed',String(!S.mic));
+ ['l0','l1','l2','l3'].forEach(function(k,i){el[k].classList.toggle('sel',S.lay===i);el[k].setAttribute('aria-pressed',String(S.lay===i));});
+ el.max.classList.toggle('min',S.max); el.max.setAttribute('aria-pressed',String(S.max));
+ var t=tipText(); Object.keys(t).forEach(function(k){el[k].setAttribute('data-tip',t[k]);});
+ Object.keys(el).forEach(function(k){el[k].classList.toggle('tip',S.tip===k);});
+ hint.classList.toggle('on',S.hint);
+}
+function act(k){
+ if(k==='go'){ if(S.phase==='idle'){S.phase='going'; render(); setTimeout(function(){if(S.phase==='going'){S.phase='live';render();}},1200); return;}
+   if(S.phase==='live'){S.phase='idle';} }
+ else if(k==='cam') S.cam=!S.cam; else if(k==='mic') S.mic=!S.mic; else if(k==='max') S.max=!S.max;
+ else if(/^l\d$/.test(k)) S.lay=+k[1];
+ render();
+}
+function stopDemo(){ if(!demo) return; demo=false; timers.forEach(clearTimeout); timers=[]; S.tip=null; S.hint=true; render(); }
+Object.keys(el).forEach(function(k){ el[k].addEventListener('click',function(e){ if(e.isTrusted) stopDemo(); act(k); }); });
+var steps=[[300,function(){S.tip='go'}],[1100,function(){S.tip=null;act('go')}],[2700,function(){S.tip='cam'}],[3400,function(){act('cam')}],
+ [4100,function(){S.tip='mic'}],[4800,function(){act('mic')}],[5500,function(){S.tip='l2';act('l2')}],[6300,function(){S.tip='max';act('max')}],
+ [7600,function(){S.tip=null;S.phase='idle';S.cam=true;S.mic=true;S.lay=0;S.max=false;S.hint=true;demo=false}]];
+function play(){ demo=true; steps.forEach(function(s){timers.push(setTimeout(function(){ if(!demo) return; s[1](); render(); },s[0]));}); }
+render();
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce||!('IntersectionObserver' in window)){S.hint=true;render();return;}
+var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){io.disconnect(); play();} },{threshold:.6}); io.observe(root);
+})();
+</script>

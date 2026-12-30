@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+interface Props { large?: boolean }
+const { large = false } = Astro.props;
+---
+<div class:list={['copy', { 'copy-large': large }]}>
+  <span class="copy-address">{site.email}</span>
+  <button type="button" class={large ? 'copy-btn' : 'icon-btn'} data-copy aria-label={large ? undefined : 'Copy email address'}>
+    <svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+    <svg class="i-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+    {large && <span>Copy email</span>}
+  </button>
+  <span class="copy-msg" aria-live="polite"></span>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    let timer: ReturnType<typeof setTimeout>;
+    const address = button.parentElement!.querySelector('.copy-address')!;
+    const msg = button.parentElement!.querySelector('.copy-msg')!;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address.textContent!.trim());
+        button.classList.add('is-copied');
+        msg.textContent = 'Copied';
+      } catch {
+        // Clipboard blocked: select the address so it can be copied by hand
+        getSelection()?.selectAllChildren(address);
+        msg.textContent = 'Selected, press copy';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.classList.remove('is-copied');
+        msg.textContent = '';
+      }, 2000);
+    });
+  });
+</script>

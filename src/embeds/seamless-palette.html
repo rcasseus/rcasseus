@@ -1,0 +1,48 @@
+<style>@keyframes lt-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.sw-card{display:flex;height:560px;border-radius:16px;overflow:hidden;background:#1C1A17;font-family:Inter,system-ui,sans-serif;position:relative}
+.sw{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px;box-sizing:border-box;transform-origin:bottom center;transition:flex .6s cubic-bezier(.2,.7,.2,1)}
+.sw-card:hover .sw{flex:.85}
+.sw-card .sw:hover{flex:1.9}
+.sw b{display:block;font-weight:500;font-size:15px;line-height:20px}
+.sw span{display:block;font-size:13px;line-height:18px;opacity:.8;font-variant-numeric:tabular-nums}
+.sw-title{position:absolute;top:28px;left:24px;color:#F8F8F7;z-index:2;pointer-events:none}
+@keyframes sw-up{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
+@keyframes sw-in{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@keyframes sw-txt{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ty-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#E3E2DE;border:1px solid #E3E2DE;border-radius:16px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1C1A17}
+.ty-cell{background:#F8F8F7;padding:40px;display:flex;flex-direction:column;gap:32px;min-height:340px;box-sizing:border-box}
+.ty-label{display:flex;justify-content:space-between;gap:16px;font-size:13px;line-height:18px;font-weight:500;color:#66635C}
+.ty-eyebrows p{margin:0;font-size:13px;line-height:20px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.ty-glyphs p{margin:0;font-size:44px;line-height:1.15;font-weight:500;letter-spacing:-.02em}
+.ty-body{margin:0;max-width:36ch;font-size:18px;line-height:28px;color:#66635C}
+.ps-head g{transform-box:fill-box}
+@keyframes ps-line{from{opacity:0;transform:translateY(.35px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+@supports (animation-timeline: view()){
+.sw-card .sw{animation:sw-up linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+.sw-card .sw:nth-child(3){animation-range:entry 14% cover 34%}
+.sw-card .sw:nth-child(4){animation-range:entry 18% cover 38%}
+.sw-card .sw:nth-child(5){animation-range:entry 22% cover 42%}
+.sw-card .sw:nth-child(6){animation-range:entry 26% cover 46%}
+.sw-card .sw:nth-child(7){animation-range:entry 30% cover 50%}
+.sw-card .sw:nth-child(8){animation-range:entry 34% cover 54%}
+.sw-title{animation:sw-txt linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
+.ty-cell{animation:lt-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+.ty-cell:nth-child(2){animation-range:entry 10% entry 70%}
+.ty-cell:nth-child(4){animation-range:entry 10% entry 70%}
+.ps-head .ps-l1{animation:ps-line linear both;animation-timeline:view();animation-range:entry 20% cover 35%}
+.ps-head .ps-l2{animation:ps-line linear both;animation-timeline:view();animation-range:entry 35% cover 45%}
+.ty-glyphs p,.ty-eyebrows p{animation:sw-txt linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
+}
+}
+@media (max-width: 860px){
+.sw-card{flex-direction:column;height:auto}
+.sw{flex:none !important;min-height:76px;padding:16px 20px;transform-origin:left center}
+.sw-card .sw:nth-child(2){min-height:120px}
+.sw-title{top:20px;left:20px}
+.sw-card .sw{animation-name:sw-in !important}
+.ty-grid{grid-template-columns:1fr}
+.ty-cell{padding:24px;min-height:0}
+.ty-glyphs p{font-size:32px}
+}
+</style><div class="sw-card" role="list" aria-label="Brand 3.0 core colors"><div class="sw-title" aria-hidden="true"><svg viewBox="0 0 2.404 1" style="display:block;width:133px;height:auto;fill:currentColor"><path transform="translate(0.000 0.75) scale(1 -1)" d="M0.180 0.338 C0.193 0.335 0.230 0.325 0.285 0.325 C0.365 0.325 0.430 0.382 0.430 0.472 C0.430 0.572 0.367 0.630 0.280 0.630 C0.235 0.630 0.205 0.625 0.180 0.620 L0.180 0.338 Z M0.014 0.000 L0.014 0.015 C0.090 0.015 0.107 0.032 0.107 0.118 L0.107 0.547 C0.107 0.633 0.090 0.647 0.014 0.647 L0.014 0.662 L0.290 0.662 C0.433 0.662 0.513 0.592 0.513 0.477 C0.513 0.372 0.420 0.296 0.300 0.296 C0.260 0.296 0.217 0.305 0.180 0.316 L0.180 0.118 C0.180 0.032 0.197 0.015 0.274 0.015 L0.274 0.000 L0.014 0.000 Z"/><path transform="translate(0.495 0.75) scale(1 -1)" d="M0.272 0.265 C0.150 0.221 0.094 0.177 0.094 0.118 C0.094 0.066 0.127 0.037 0.164 0.037 C0.195 0.037 0.217 0.049 0.272 0.090 L0.272 0.265 Z M0.024 0.090 C0.024 0.180 0.104 0.228 0.272 0.291 C0.272 0.366 0.275 0.436 0.199 0.436 C0.119 0.436 0.123 0.361 0.105 0.325 C0.095 0.305 0.075 0.298 0.058 0.304 C0.041 0.309 0.032 0.328 0.036 0.348 C0.047 0.397 0.119 0.461 0.206 0.461 C0.295 0.461 0.340 0.414 0.340 0.335 L0.340 0.090 C0.340 0.053 0.350 0.041 0.366 0.041 C0.382 0.041 0.398 0.055 0.411 0.068 L0.419 0.055 C0.396 0.022 0.353 -0.014 0.323 -0.014 C0.293 -0.014 0.272 0.013 0.272 0.064 C0.210 0.012 0.183 -0.014 0.128 -0.014 C0.066 -0.014 0.024 0.026 0.024 0.090 Z"/><path transform="translate(0.906 0.75) scale(1 -1)" d="M0.137 0.082 C0.137 0.029 0.154 0.016 0.207 0.015 L0.207 0.000 L0.004 0.000 L0.004 0.015 C0.052 0.016 0.069 0.029 0.069 0.082 L0.069 0.575 C0.069 0.620 0.056 0.635 0.031 0.635 C0.020 0.635 0.006 0.631 -0.004 0.626 L-0.010 0.641 L0.122 0.694 L0.137 0.694 L0.137 0.082 Z"/><path transform="translate(1.104 0.75) scale(1 -1)" d="M0.083 0.278 C0.083 0.128 0.151 0.051 0.236 0.051 C0.306 0.051 0.352 0.092 0.376 0.170 L0.390 0.165 C0.374 0.070 0.312 -0.014 0.217 -0.014 C0.107 -0.014 0.024 0.081 0.024 0.216 C0.024 0.361 0.104 0.461 0.224 0.461 C0.324 0.461 0.392 0.383 0.392 0.278 L0.083 0.278 Z M0.084 0.305 L0.308 0.305 C0.307 0.385 0.269 0.432 0.204 0.432 C0.144 0.432 0.088 0.380 0.084 0.305 Z"/><path transform="translate(1.517 0.75) scale(1 -1)" d="M0.230 0.447 L0.230 0.420 L0.125 0.420 L0.125 0.125 C0.125 0.045 0.144 0.034 0.169 0.034 C0.190 0.034 0.206 0.053 0.219 0.081 L0.235 0.081 C0.216 0.026 0.187 -0.014 0.140 -0.014 C0.090 -0.014 0.057 0.015 0.057 0.095 L0.057 0.420 L-0.017 0.420 L-0.017 0.435 C0.054 0.459 0.086 0.496 0.110 0.584 L0.125 0.584 L0.125 0.447 L0.230 0.447 Z"/><path transform="translate(1.744 0.75) scale(1 -1)" d="M0.230 0.447 L0.230 0.420 L0.125 0.420 L0.125 0.125 C0.125 0.045 0.144 0.034 0.169 0.034 C0.190 0.034 0.206 0.053 0.219 0.081 L0.235 0.081 C0.216 0.026 0.187 -0.014 0.140 -0.014 C0.090 -0.014 0.057 0.015 0.057 0.095 L0.057 0.420 L-0.017 0.420 L-0.017 0.435 C0.054 0.459 0.086 0.496 0.110 0.584 L0.125 0.584 L0.125 0.447 L0.230 0.447 Z"/><path transform="translate(1.972 0.75) scale(1 -1)" d="M0.083 0.278 C0.083 0.128 0.151 0.051 0.236 0.051 C0.306 0.051 0.352 0.092 0.376 0.170 L0.390 0.165 C0.374 0.070 0.312 -0.014 0.217 -0.014 C0.107 -0.014 0.024 0.081 0.024 0.216 C0.024 0.361 0.104 0.461 0.224 0.461 C0.324 0.461 0.392 0.383 0.392 0.278 L0.083 0.278 Z M0.084 0.305 L0.308 0.305 C0.307 0.385 0.269 0.432 0.204 0.432 C0.144 0.432 0.088 0.380 0.084 0.305 Z"/></svg></div><div class="sw" role="listitem" style="background:#1C1A17;color:#F8F8F7"><b>Velvet</b><span>#1C1A17</span></div><div class="sw" role="listitem" style="background:#880763;color:#FFFFFF"><b>Magenta</b><span>#880763</span></div><div class="sw" role="listitem" style="background:#0C464B;color:#FFFFFF"><b>Teal</b><span>#0C464B</span></div><div class="sw" role="listitem" style="background:#3861EB;color:#FFFFFF"><b>Blue Accent</b><span>#3861EB</span></div><div class="sw" role="listitem" style="background:#F7CE4B;color:#1C1A17"><b>Yellow Accent</b><span>#F7CE4B</span></div><div class="sw" role="listitem" style="background:#9E9C94;color:#1C1A17"><b>Khaki</b><span>#9E9C94</span></div><div class="sw" role="listitem" style="background:#F8F8F7;color:#1C1A17"><b>Prime</b><span>#F8F8F7</span></div></div>

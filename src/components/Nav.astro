@@ -1,0 +1,31 @@
+---
+import { site, url } from '../data/site';
+---
+<header class="nav">
+  <a class="nav-name" href={url('/')}>{site.name}</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+  </button>
+  <nav id="nav-links" class="nav-links" aria-label="Main">
+    <a href={url('/')}>Work</a>
+    <a href={url('/about')}>About</a>
+    <a href={url(site.resume)} target="_blank" rel="noopener">Resume</a>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </nav>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  const links = document.querySelector<HTMLElement>('.nav-links')!;
+  const set = (open: boolean) => {
+    button.setAttribute('aria-expanded', String(open));
+    links.classList.toggle('open', open);
+  };
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+  links.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && links.classList.contains('open')) {
+      set(false);
+      button.focus();
+    }
+  });
+</script>

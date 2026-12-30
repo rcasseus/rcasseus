@@ -1,0 +1,95 @@
+---
+order: 2
+title: "Wistia Live: Webinar platform"
+intro: "Wistia wanted to give marketers one place to plan, run, and learn from webinars: scheduling, registration, a live event room, and analytics. **I led design from 0→1 to public launch,** working with a PM and 3 engineers in Agile sprints."
+seo:
+  title: "0 to 1 Case Study: Launching Wistia Live | Rashan Casseus"
+  description: "How I led design of Wistia Live, a webinar platform for marketers, from 0→1 to public launch with a PM and 3 engineers: personas, event room UX, and a host toolbar."
+facts:
+  - [Role, "Design lead"]
+  - [Team, "PM + 3 engineers"]
+  - [Focus, "0→1 webinar platform"]
+  - [Years, "2021 - 2024"]
+  - [Company, "Wistia"]
+  - [Status, "Live, sold as add-on"]
+summary:
+  role: "Design lead, working with a PM and 3 engineers from the first concept to public launch."
+  problem: "Marketers needed one place to plan, run, and learn from webinars, without juggling separate tools."
+  outcome: "Wistia Live launched publicly and now drives revenue as an add-on to Business and Enterprise plans."
+card:
+  name: "Wistia Live"
+  facts:
+    - [Role, "Design lead"]
+    - [Team, "PM + 3 engineers"]
+    - [Focus, "0 to 1 webinar platform"]
+    - [Years, "2021 - 2024"]
+  result: "Launched publicly. It now drives revenue as an add-on to Business and Enterprise plans."
+  image: wistia-cover
+  alt: "Wistia Live webinar platform cover"
+  tone: mint
+---
+import Embed from '../../components/Embed.astro';
+import Figure from '../../components/Figure.astro';
+import Pair from '../../components/Pair.astro';
+import Quote from '../../components/Quote.astro';
+import Section from '../../components/Section.astro';
+import Steps from '../../components/Steps.astro';
+
+<div class="hero-media">
+  <Embed panel name="wistia-event-room" />
+</div>
+
+<Section title="My role">
+
+I helped create the product's first roadmap, introduced an annotated design handoff that the whole design team adopted, and led the move from Sketch to Figma. **I also managed one designer and mentored another.**
+
+</Section>
+
+<Section title="Personas">
+
+Personas kept the team focused on two people: the marketer hosting the webinar and the audience member watching it. **They gave us a shared view of each group's challenges, preferences, and goals.**
+
+<Figure slot="media" image="wistia-personas" alt="Wistia Live personas for the webinar host and audience member" />
+
+</Section>
+
+<Section title="Process">
+
+I mapped the full journey for hosts and for their audience, from scheduling and registration to the live room. **Then I tested the revised flows with marketers before we built them.**
+
+<Pair slot="media" tone="mint" items={[
+  { label: 'Wireframes', image: 'wistia-wireframes', alt: 'Wistia Live low-fidelity wireframes' },
+  { label: 'Stage layout', image: 'wistia-stage', alt: 'Wistia Live video stage layout' },
+]} />
+
+</Section>
+
+<Section title="Webinar controls">
+
+The first controls were cumbersome: too many, and several had nothing to do with hosting. I cut them back, put audio and video first, and pinned the toolbar to the bottom of the window, **where people already expect it from Zoom and Google Meet.**
+
+<Embed slot="media" name="wistia-controls" caption="Fewer controls, audio and video first, pinned to the bottom like Zoom and Meet. Try Go Live, Camera, Mute and the layouts." />
+
+</Section>
+
+<Section title="Outcome">
+
+Wistia Live launched publicly and now drives revenue as an add-on to Business and Enterprise plans. **How we worked stuck around, too.**
+
+<Steps items={[
+  'Public launch, from the first concept',
+  'Annotated handoff, adopted by the whole design team',
+  'Design team moved from Sketch to Figma',
+]} />
+
+</Section>
+
+<Section title="What customers say">
+
+<Quote by="Senior Marketing Manager, G2 review">“The user interface is incredibly intuitive, which makes running live webinars simple and error-free.”</Quote>
+
+<Quote by="Rashmi S., Product Marketer, G2 review">“A big difference in the way our customers can interact with us during webinars.”</Quote>
+
+<div class="note">Wistia is rated 4.6/5 on G2 (1,190+ reviews) and 4.7/5 for ease of use on Software Advice, as of November 2026. Ratings cover all of Wistia; quotes are from reviews of its webinar features.</div>
+
+</Section>

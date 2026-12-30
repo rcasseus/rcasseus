@@ -1,0 +1,24 @@
+{
+  "name": "rcasseus.com",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "assets": "node scripts/import-assets.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/poppins": "^6.0.0",
+    "@fontsource/work-sans": "^6.0.1",
+    "astro": "^7.5.5",
+    "sharp": "^0.35.6"
+  }
+}

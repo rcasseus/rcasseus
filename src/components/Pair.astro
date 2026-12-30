@@ -1,0 +1,14 @@
+---
+import Pic from './Pic.astro';
+interface Item { label: string; image: string; alt: string }
+interface Props { items: Item[]; tone?: 'paper' | 'mint' | 'dark' }
+const { items, tone = 'paper' } = Astro.props;
+---
+<div class={`panel panel-${tone} pair`}>
+  {items.map((i) => (
+    <figure>
+      <figcaption>{i.label}</figcaption>
+      <Pic name={i.image} alt={i.alt} sizes="(max-width: 767px) 88vw, 620px" />
+    </figure>
+  ))}
+</div>

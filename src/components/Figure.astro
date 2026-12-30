@@ -1,0 +1,19 @@
+---
+import Pic from './Pic.astro';
+interface Props {
+  image: string;
+  alt: string;
+  caption?: string;
+  tone?: 'paper' | 'mint' | 'dark';
+  flush?: boolean;
+  narrow?: boolean;
+  priority?: boolean;
+}
+const { image, alt, caption, tone = 'paper', flush, narrow, priority } = Astro.props;
+---
+<figure>
+  <div class:list={['panel', `panel-${tone}`, { 'panel-flush': flush }]}>
+    <div class:list={{ narrow }}><Pic name={image} alt={alt} priority={priority} /></div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

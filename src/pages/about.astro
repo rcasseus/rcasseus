@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Steps from '../components/Steps.astro';
+---
+<Base
+  title="About - Rashan Casseus, Product Design Leader"
+  description="Rashan Casseus is a product design leader in Jersey City, NJ: design systems, AI enablement, and 0→1 products at Seamless, Wistia, Catchafire, and W. W. Norton."
+>
+  <div class="two home-hero">
+    <div class="col col-tight">
+      <div class="bar"></div>
+      <h1>Hi, I'm Rashan.</h1>
+      <p class="lede">
+        Product design leader with 8+ years in B2B SaaS and B2C, at Seamless, Wistia, Catchafire, and W. W. Norton.{' '}
+        <strong>I've built design systems at four companies. I lead AI adoption in design teams, and I take products from 0→1 to launch.</strong>
+      </p>
+      <p class="body">Outside of work, I'm a mix of all the Ninja Turtles, powered by coffee, cookies, and zombie movies.</p>
+    </div>
+    <div class="photo"><Pic name="rashan" alt="Rashan Casseus" sizes="320px" priority /></div>
+  </div>
+
+  <section class="section">
+    <div class="two">
+      <h2>What I bring</h2>
+      <div class="col">
+        <p class="lede">The kind of impact I aim for on every team:</p>
+        <Steps items={[
+          "<b>Design that drives revenue.</b> Led W. W. Norton's e-commerce redesign to meet WCAG AA, improving conversion and generating incremental revenue.",
+          '<b>Systems that scale.</b> Built design systems at four companies, with the governance that keeps teams consistent as they grow.',
+          '<b>AI that speeds teams up.</b> Led AI adoption at Seamless, cutting prototyping time 50% and helping designers ship mockups 2x faster.',
+          '<b>Designers who grow.</b> Hired and managed two designers. Both went on to senior roles at other companies.',
+        ]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="two">
+      <h2>How I work</h2>
+      <p class="lede">Design systems and governance, AI workflows for design teams, 0→1 product design, interaction design, responsive web and mobile, and prototyping with user testing.</p>
+    </div>
+  </section>
+</Base>

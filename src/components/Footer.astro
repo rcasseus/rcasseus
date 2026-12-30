@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+---
+<footer class="wrap">
+  <div class="foot">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <span class="foot-role">{site.role}</span>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <a href={site.linkedin}>LinkedIn</a>
+  </div>
+</footer>

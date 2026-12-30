@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import Facts from '../components/Facts.astro';
+import Pic from '../components/Pic.astro';
+import { site, url } from '../data/site';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base
+  title="Rashan Casseus - Product Design Leader | Design Systems & AI"
+  description="Product design leader with 8+ years in B2B SaaS. I build design systems that scale, lead AI adoption in design teams, and take products from 0→1 to launch."
+>
+  <div class="two home-hero">
+    <div class="col col-tight">
+      <div class="bar"></div>
+      <h1>Hi, I'm Rashan. I lead product design.</h1>
+    </div>
+    <div class="col hero-right">
+      <p class="lede">
+        Product design leader with 8+ years in B2B SaaS and B2C. I've built design systems at four companies. Right now{' '}
+        <strong>I own the design system for 4 product teams</strong> and lead AI adoption across the design org.
+      </p>
+      <dl class="facts facts-contact">
+        <dt>Email</dt>
+        <dd><CopyEmail /></dd>
+        <dt>LinkedIn</dt>
+        <dd>
+          <a class="li-link" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, rcasseus (opens in a new tab)">
+            rcasseus
+            <span class="icon-btn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></span>
+          </a>
+        </dd>
+      </dl>
+    </div>
+  </div>
+
+  {work.map(({ id, data: { card } }, i) => (
+    <article class="section">
+      <a class="card" href={url(`/work/${id}`)}>
+        <div class="two">
+          <div class="col col-tight">
+            <h2>{card.name}</h2>
+            <Facts items={card.facts} />
+            <p class="result">{card.result}</p>
+          </div>
+          <div><div class={`panel panel-${card.tone}`}>
+            <Pic name={card.image} alt={card.alt} sizes="(max-width: 767px) 88vw, 680px" priority={i === 0} />
+          </div></div>
+        </div>
+      </a>
+    </article>
+  ))}
+
+  <section class="section">
+    <div class="two">
+      <h2>About</h2>
+      <div class="col">
+        <p class="lede">I've built design systems at four companies. I care about how a team works as much as what it ships. Lately I lead AI adoption for design teams. Outside of work: coffee, cookies and zombie movies.</p>
+        <dl class="facts">
+          <dt>LinkedIn</dt><dd><a href={site.linkedin}>Work history and recommendations</a></dd>
+          <dt>Medium</dt><dd><a href={site.medium}>Writing on design</a></dd>
+          <dt>Dribbble</dt><dd><a href={site.dribbble}>Experiments and concepts</a></dd>
+          <dt>More</dt><dd><a href={url('/about')}>About me</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

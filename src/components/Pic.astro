@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { image } from '../data/images';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  priority?: boolean;
+}
+const { name, alt, sizes = '(max-width: 1440px) 92vw, 1360px', priority = false } = Astro.props;
+const src = image(name);
+const widths = [480, 800, 1200, 1600, 2400].filter((w) => w < src.width).concat(src.width);
+---
+<Image src={src} alt={alt} widths={widths} sizes={sizes} quality={85} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />

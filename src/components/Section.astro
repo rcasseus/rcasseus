@@ -1,0 +1,14 @@
+---
+// A case-study row: heading on the left, text on the right, and any
+// slot="media" content full width underneath.
+interface Props { title: string }
+---
+<section class="section">
+  <div class="stack">
+    <div class="two">
+      <h2>{Astro.props.title}</h2>
+      <div class="col prose"><slot /></div>
+    </div>
+    <slot name="media" />
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import CopyEmail from './CopyEmail.astro';
+import { site, url } from '../data/site';
+---
+<section id="contact" class="wrap" aria-labelledby="contact-title">
+  <div class="section section-last">
+    <div class="two">
+      <h2 id="contact-title">Let's talk.</h2>
+      <div class="col">
+        <p class="lede">Building or growing a design team? I'd like to hear about it. Email is the best way to reach me.</p>
+        <CopyEmail large />
+        <div class="btn-row">
+          <a class="btn" href={site.booking}>Book 20 minutes</a>
+          {site.portfolio
+            ? <a class="btn btn-outline" href={url(site.portfolio)}>Download my portfolio (PDF) ↓</a>
+            : <a class="btn btn-outline" href={url(site.resume)}>Download my resume (PDF) ↓</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+order: 3
+title: "Catchafire: Volunteer onboarding"
+intro: "Catchafire connects skilled professionals with nonprofits. After a surge of new volunteers during the pandemic, about half of applicants dropped off before finishing. **My job was to find out why and make applying easier.**"
+seo:
+  title: "Catchafire - Volunteer Onboarding Case Study | Rashan Casseus"
+  description: "How Rashan Casseus diagnosed a 50% volunteer drop-off at Catchafire and redesigned the application flow, cutting drop-off to 15%."
+facts:
+  - [Role, "Product designer"]
+  - [Team, "PM, engineers, QA"]
+  - [Focus, "Volunteer applications"]
+  - [Years, "2019 - 2021"]
+  - [Company, "Catchafire"]
+  - [Tools, "Figma, FullStory, Zeplin"]
+summary:
+  role: "Product designer, working with a PM, engineers, and QA."
+  problem: "About half of volunteer applicants dropped off before finishing their application."
+  outcome: "Drop-off fell from 50% to 15%, and the new layout was adopted across every registration flow."
+card:
+  name: "Catchafire"
+  facts:
+    - [Role, "Product designer"]
+    - [Team, "PM + developers"]
+    - [Focus, "Volunteer onboarding"]
+    - [Years, "2019 - 2021"]
+  result: "Volunteer application drop-off fell from 50% to 15%."
+  image: catchafire-cover
+  alt: "Catchafire volunteer onboarding cover"
+---
+import Embed from '../../components/Embed.astro';
+import Figure from '../../components/Figure.astro';
+import Pair from '../../components/Pair.astro';
+import Quote from '../../components/Quote.astro';
+import Section from '../../components/Section.astro';
+import Steps from '../../components/Steps.astro';
+
+<div class="hero-media">
+  <Figure priority image="catchafire-application" alt="Redesigned Catchafire application screen with a welcome message and LinkedIn signup" />
+</div>
+
+<Section title="The problem">
+
+Volunteers wanted to apply quickly. Volunteer managers needed enough detail to choose the right person. **I had to balance both, with small changes to the existing flow.** Our PM and I mapped the flow to see exactly where people were leaving.
+
+<Figure slot="media" image="catchafire-dropoff" alt="Application flow with the main drop-off points marked" />
+
+</Section>
+
+<Section title="Research">
+
+I studied how similar platforms onboard volunteers. Their applications were shorter and more welcoming. Ours buried LinkedIn signup, even though **more than half of our signups used it.**
+
+<Figure slot="media" image="catchafire-research" alt="Similar platforms reviewed for best-in-class onboarding patterns" />
+
+</Section>
+
+<Section title="Concepts">
+
+I explored a modal signup. Our developers rated it medium effort, and our PM reminded me that we had agreed to small changes for this phase. **We saved the modal for a later phase.**
+
+<Figure slot="media" narrow image="catchafire-concepts" alt="Design explorations for the application page" />
+
+</Section>
+
+<Section title="Updated layout">
+
+I removed the blurred hero graphic and moved the project type and organization into the header, which made the page shorter and lighter. I also changed labels like “Prerequisites” to “Project Requirements” and **used clear yes/no answers so volunteers could see right away if they qualified.**
+
+<Figure slot="media" image="catchafire-layout" alt="How content from the old page maps to the new layout" />
+
+</Section>
+
+<Section title="Outcome">
+
+Using design thinking principles, the redesign cut drop-off from 50% to 15%, and the new layout was adopted across Catchafire's other registration flows. The data also pointed to a bigger, structural problem: like a long checkout, we asked people to create an account too early. **I proposed moving signup to the end and testing it with users.**
+
+<Steps items={[
+  'Drop-off cut from 50% to 15%',
+  'Layout adopted across all registration flows',
+  'LinkedIn signup made prominent, used by 50%+ of signups',
+]} />
+
+<Figure slot="media" image="catchafire-proposed-flow" alt="Proposed flow with account creation moved to the end" />
+
+</Section>

@@ -1,0 +1,121 @@
+{
+  "base": "https://cdn.prod.website-files.com/5dc239aa8340e158135dfe67/",
+  "files": [
+    {
+      "dest": "src/assets/images/seamless-buttons.jpg",
+      "source": "6b09ef1ff19e894fbb520aef_seamless-ds-buttons-before-after.jpg"
+    },
+    {
+      "dest": "src/assets/images/seamless-contacts.jpg",
+      "source": "6b130506bbad62227cd68f5d_seamless-contact-flyout-v2.jpg"
+    },
+    {
+      "dest": "src/assets/images/seamless-toasts.jpg",
+      "source": "6b09ef1f339c369cee18bbfd_seamless-ds-toasts.jpg"
+    },
+    {
+      "dest": "src/assets/images/seamless-input-specs.jpg",
+      "source": "6b09ef1fed07ae0b55f0588c_seamless-ds-input-specs.jpg"
+    },
+    {
+      "dest": "src/assets/images/wistia-cover.webp",
+      "source": "659dccbb69c19f79653f1068_Wistia%20-%204-cover.webp"
+    },
+    {
+      "dest": "src/assets/images/wistia-personas.webp",
+      "source": "65c14752461d5c1213ba11ad_Wistia-personas.webp"
+    },
+    {
+      "dest": "src/assets/images/wistia-wireframes.png",
+      "source": "65c17242a805dc7f6ca70131_Wistia%20-%20wireframes.png"
+    },
+    {
+      "dest": "src/assets/images/wistia-stage.webp",
+      "source": "65c17243204a7eb30d78e394_Wistia-video%20stage.webp"
+    },
+    {
+      "dest": "src/assets/images/catchafire-cover.png",
+      "source": "65a859bbbb42077277863e33_Catchafire%20-%20cover.png"
+    },
+    {
+      "dest": "src/assets/images/catchafire-application.webp",
+      "source": "69f7f551affab27d6f1ba5b8_Frame%2022.webp"
+    },
+    {
+      "dest": "src/assets/images/catchafire-dropoff.png",
+      "source": "69f7f551b79e1b205e1129ed_Frame%2024.png"
+    },
+    {
+      "dest": "src/assets/images/catchafire-research.png",
+      "source": "69f7f551a64174ecaa249644_competitiors.png"
+    },
+    {
+      "dest": "src/assets/images/catchafire-concepts.png",
+      "source": "69f7f5517be17765abf3b801_Design%20explorations.png"
+    },
+    {
+      "dest": "src/assets/images/catchafire-layout.png",
+      "source": "69f7f551cf86df125c6311a2_Frame%2023.png"
+    },
+    {
+      "dest": "src/assets/images/catchafire-proposed-flow.webp",
+      "source": "69f7f6337083574356bb58fe_Frame%2025.webp"
+    },
+    {
+      "dest": "src/assets/images/speakout-cover.png",
+      "source": "65a85c849ce5a4dec804fa3f_SpeakOut%20-%20cover.png"
+    },
+    {
+      "dest": "src/assets/images/speakout-hero.png",
+      "source": "5e5024f8ca42ecf1614000d9_rcasseus-hero.png"
+    },
+    {
+      "dest": "src/assets/images/speakout-personas.png",
+      "source": "5e3e207821c192e7e7621c48_4.0%20SpeakOut%20-%20Personas.png"
+    },
+    {
+      "dest": "src/assets/images/speakout-journey.png",
+      "source": "5e3e20787ad1eee139f65856_5.0%20SpeakOut%20-%20User%20Journey.png"
+    },
+    {
+      "dest": "src/assets/images/speakout-sitemap.png",
+      "source": "5e3e20787ad1ee5a03f65857_6.0%20SpeakOut%20-%20Sitemap.png"
+    },
+    {
+      "dest": "src/assets/images/speakout-layout.png",
+      "source": "5e68547ce3a01ae649761fa0_Speakout-layout.png"
+    },
+    {
+      "dest": "src/assets/images/speakout-wireframes-desktop.png",
+      "source": "5e3e207a9666d4bf202ca705_8.0%20SpeakOut%20-%20Wireframes%20-%20Desktop.png"
+    },
+    {
+      "dest": "src/assets/images/speakout-wireframes-mobile.png",
+      "source": "5e3e207a343268cb999e86d7_9.0%20SpeakOut%20-%20Wireframes%20-%20Mobile.png"
+    },
+    {
+      "dest": "src/assets/images/speakout-responsive.webp",
+      "source": "5e502606ba74a1320af1de9e_Speakout-Responsive.webp"
+    },
+    {
+      "dest": "src/assets/images/rashan.webp",
+      "source": "65789aa1b25fe4f94366fb6d_rashan_001-profile.webp"
+    },
+    {
+      "dest": "public/images/eventroom-hd.jpg",
+      "source": "6b171ac5b49e020eada38de1_eventroom-hd.jpg"
+    },
+    {
+      "dest": "public/images/seamless-ps-times-headline.svg",
+      "source": "6b130506f03ed77419c85a20_seamless-ps-times-headline.svg"
+    },
+    {
+      "dest": "public/images/og-profile.jpg",
+      "source": "5e60709330fed61bc1d5b3c9_rcasseus-profile.jpg"
+    },
+    {
+      "dest": "public/files/rashan-casseus-resume.pdf",
+      "source": "6b1ecc3be564b8086068ddce_f40c4c848812dad5f8a9ab13bfe35884_rcasseus-resume.pdf"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+---
+order: 1
+title: "Seamless: Brand 3.0 design system"
+intro: "Seamless is a B2B sales platform with 4 product teams shipping into one app. When the company moved to Brand 3.0, **I turned the new style guide into a design system every team could build with.**"
+seo:
+  title: "Design System Case Study: 4 Teams, 1 System | Rashan Casseus"
+  description: "How I turned a rebrand style guide into one design system for four product teams — tokens, specs, governance, and AI workflows that cut prototyping 50%."
+facts:
+  - [Role, "Design systems & AI lead"]
+  - [Team, "Me + 1 designer"]
+  - [Scope, "4 product teams"]
+  - [Years, "2025 - now"]
+  - [Company, "Seamless"]
+  - [Tools, "Figma, Claude, Claude Code"]
+summary:
+  role: "Design systems & AI lead. I own the system's strategy, architecture, and governance."
+  problem: "4 product teams shipped into one app with their own patterns, and a rebrand had to look the same everywhere."
+  outcome: "One design system for all 4 teams. Developers build components without waiting on design, and prototyping is 50% faster."
+card:
+  name: "Seamless"
+  facts:
+    - [Role, "Design systems & AI enablement lead"]
+    - [Team, "4 product teams"]
+    - [Focus, "Design system, AI tools for designers"]
+    - [Years, "2024 - now"]
+  result: "Developers now build components on their own, without waiting on design approvals."
+  image: seamless-buttons
+  alt: "Seamless Brand 3.0 buttons, before and after"
+  tone: dark
+---
+import Embed from '../../components/Embed.astro';
+import Figure from '../../components/Figure.astro';
+import Pair from '../../components/Pair.astro';
+import Quote from '../../components/Quote.astro';
+import Section from '../../components/Section.astro';
+import Steps from '../../components/Steps.astro';
+
+<div class="hero-media">
+  <Figure priority tone="dark" image="seamless-contacts" alt="The Seamless Contacts page in Brand 3.0 with the contact flyout open: magenta links, a selected Jessica Smith row, and her profile with quick actions, contact details, CRM sync, status and owner" caption="The contact flyout on the Contacts page, from the light-touch update leadership chose." />
+</div>
+
+<Section title="My role">
+
+I own design system strategy, architecture, and governance. I framed the rebrand options for leadership, adapted the Brand 3.0 style guide to our product, and set up the spec workflow. **I also lead AI adoption across the design org.**
+
+</Section>
+
+<Section title="The challenge">
+
+4 product teams shared one platform, each with its own patterns. **A rebrand only works if it looks the same everywhere:** search, contacts, campaigns, and the AI agent.
+
+</Section>
+
+<Section title="Rebrand options">
+
+I mocked up 3 levels of change on real screens so leadership could weigh brand impact against engineering cost. **Leadership chose the light-touch update, and it went to development.**
+
+<Steps items={[
+  'Light-touch update: new color, type, and components on current layouts <strong>(chosen)</strong>',
+  'Moderate refresh: adds new navigation and table layouts',
+  'Full rebrand and UX overhaul: a new product shell, from the navigation in',
+]} />
+
+</Section>
+
+<Section title="Foundations">
+
+Brand 3.0 lives in Figma variables. Brand colors point to primitive color ramps, so one change updates every component. **There are 107 color tokens, and key pairings are checked against WCAG AA.**
+
+<Embed slot="media" name="seamless-palette" caption="The Brand 3.0 core palette. Each brand color is an alias of a primitive ramp." />
+
+</Section>
+
+<Section title="Typography">
+
+Brand 3.0 pairs two typefaces. PS Times, a serif, is kept for brand moments like headlines and the agent's greeting. **Inter runs the product, with four weights on a 12 to 60 px scale.**
+
+<Embed slot="media" name="seamless-typography" />
+
+</Section>
+
+<Section title="Components">
+
+I adapted the style guide to our components: **26 documented pages, from inputs to the AI flyout, each with rules for when and how to use it.** Every component also gets a spec sheet with each size and state side by side, so engineering never has to guess.
+
+<Figure slot="media" tone="dark" flush image="seamless-toasts" alt="Brand 3.0 toast notifications: teal for success, white for progress and general updates, gray for errors" caption="Toasts: three surfaces, one placement (bottom right), one width range (168 to 600 px)." />
+
+<Figure slot="media" image="seamless-input-specs" alt="Input spec sheet showing small and medium inputs in empty, filled, disabled, icon, tooltip and error states" caption="Input specifications from the components spec file." />
+
+</Section>
+
+<Section title="Governance">
+
+Work moves through three stages, with shared status labels so everyone knows what is safe to build.
+
+<Steps items={[
+  'Workspace: dated pages for work in progress',
+  'Ready for dev: approved, annotated specs',
+  'Style guide: proven patterns become shared components',
+]} />
+
+</Section>
+
+<Section title="Outcome">
+
+With documented components and specs, developers now build components on their own, without waiting on design. **AI workflows in Claude, ChatGPT, and Gemini cut prototyping time 50% and help designers ship interaction mockups 2x faster.**
+
+<Steps items={[
+  'One design system across 4 product teams',
+  'Prototyping 50% faster with AI',
+  'Developers build components without waiting on design',
+]} />
+
+</Section>
